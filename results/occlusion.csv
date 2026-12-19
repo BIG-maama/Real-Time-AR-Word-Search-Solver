@@ -1,0 +1,7 @@
+hand_fraction_%,reached_TRACK_before_hand,frames_with_hand,frames_in_TRACK,TRACK_%,full_detections_during_hand,covered_cells_mean,true_cells_under_hand,covered_f1
+0,0,30,28,93,0,0.0,0,
+10,0,30,27,90,0,5.8,6,0.97
+15,0,30,28,93,0,6.8,6,0.89
+25,0,30,30,100,0,11.6,12,0.97
+30,1,30,30,100,0,17.4,18,0.97
+40,0,30,30,100,0,23.2,24,0.97

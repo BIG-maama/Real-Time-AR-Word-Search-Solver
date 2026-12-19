@@ -12,14 +12,48 @@ import cv2
 import numpy as np
 
 
-def make_sheet(rows: int, cols: int, seed: int = 0, font=cv2.FONT_HERSHEY_DUPLEX):
-    """Flat sheet image (BGR 800x1100) and the letter matrix. Grid area is x 100..700."""
+DIRECTIONS = [(0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (-1, -1), (1, -1), (-1, 1)]   # 8 directions
+
+
+def plant_words(letters: list[list[str]], words: list[str], seed: int = 0) -> list[dict]:
+    """Write `words` into the letter matrix (in place) in random directions, without clashes.
+
+    Uses its own random generator, so the other letters of the sheet stay exactly as they were.
+    Returns where each word was put: [{"word", "start": (row, col), "step": (dr, dc)}].
+    A word that does not fit after many tries (or is longer than the grid) is skipped.
+    """
+    rows, cols = len(letters), len(letters[0])
+    rng = np.random.default_rng(10_000 + seed)
+    placed, taken = [], {}                                   # taken: (row, col) -> letter
+    for word in words:
+        for _ in range(300):
+            dr, dc = DIRECTIONS[int(rng.integers(len(DIRECTIONS)))]
+            r0, c0 = int(rng.integers(rows)), int(rng.integers(cols))
+            cells = [(r0 + k * dr, c0 + k * dc) for k in range(len(word))]
+            if not all(0 <= r < rows and 0 <= c < cols for r, c in cells):
+                continue
+            if any(taken.get(cell, ch) != ch for cell, ch in zip(cells, word)):
+                continue
+            for (r, c), ch in zip(cells, word):
+                letters[r][c] = ch
+                taken[(r, c)] = ch
+            placed.append({"word": word, "start": (r0, c0), "step": (dr, dc)})
+            break
+    return placed
+
+
+def make_sheet(rows: int, cols: int, seed: int = 0, font=cv2.FONT_HERSHEY_DUPLEX, plant: list[str] | None = None):
+    """Flat sheet image (BGR 800x1100) and the letter matrix. Grid area is x 100..700.
+
+    plant: optional list of words that are written into the grid (default None = random letters only)."""
     rng = np.random.default_rng(seed)
     sheet = np.full((1100, 800, 3), 252, np.uint8)
     cell = 600 // max(rows, cols)
     width, height = cols * cell, rows * cell
     x0, y0 = 400 - width // 2, 200
     letters = [[string.ascii_uppercase[i] for i in rng.integers(0, 26, cols)] for _ in range(rows)]
+    if plant:
+        plant_words(letters, plant, seed)
     scale = cell / 46.0
     thick = max(1, int(round(cell / 14)))
     for r in range(rows):

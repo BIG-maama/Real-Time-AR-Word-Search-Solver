@@ -1,0 +1,25 @@
+condition,illumination,frames,detected_%,size_ok_%,letter_accuracy,pass_%
+normal,none,4,100,100,1.0,100
+normal,clahe,4,100,100,1.0,100
+normal,background,4,100,100,1.0,100
+dark gain 0.6,none,4,100,100,1.0,100
+dark gain 0.6,clahe,4,100,100,1.0,100
+dark gain 0.6,background,4,100,100,1.0,100
+very dark gain 0.4,none,4,100,100,1.0,100
+very dark gain 0.4,clahe,4,100,100,1.0,100
+very dark gain 0.4,background,4,100,100,1.0,100
+bright gain 1.3,none,4,100,100,1.0,100
+bright gain 1.3,clahe,4,100,100,1.0,100
+bright gain 1.3,background,4,100,100,1.0,100
+gradient 0.3,none,4,100,100,1.0,100
+gradient 0.3,clahe,4,100,100,1.0,100
+gradient 0.3,background,4,100,100,1.0,100
+gradient 0.5,none,4,100,100,1.0,100
+gradient 0.5,clahe,4,100,100,1.0,100
+gradient 0.5,background,4,100,100,1.0,100
+gradient 0.7,none,4,100,100,1.0,100
+gradient 0.7,clahe,4,100,100,1.0,100
+gradient 0.7,background,4,100,100,1.0,100
+dark + gradient 0.5,none,4,100,100,1.0,100
+dark + gradient 0.5,clahe,4,100,100,1.0,100
+dark + gradient 0.5,background,4,100,100,1.0,100

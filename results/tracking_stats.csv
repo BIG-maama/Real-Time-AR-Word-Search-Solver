@@ -1,0 +1,6 @@
+phase,frames,frames_in_TRACK,TRACK_%,full_detections_total,full_detections_in_TRACK,full_detection_ratio_in_TRACK_%,tracking_error_mean_px,tracking_error_max_px,median_step_ms_in_TRACK,fps_in_TRACK
+still,154,1,1,4,0,0.0,0.0,0.0,18.8,53.2
+move,60,60,100,1,1,1.7,0.304,0.829,15.6,64.1
+hand,40,40,100,0,0,0.0,0.065,0.394,14.4,69.4
+still2,20,20,100,1,1,5.0,0.02,0.031,14.2,70.2
+ALL,274,121,44,6,2,1.7,0.176,0.829,15.0,66.7

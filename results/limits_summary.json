@@ -1,0 +1,46 @@
+{
+  "reader": "person B",
+  "cell": {
+    "smallest_grid_width_px": 200,
+    "smallest_cell_px": 20.0
+  },
+  "tilt": {
+    "max_tilt_deg_x": 60,
+    "max_tilt_deg_y": 65
+  },
+  "track": {
+    "frames": 158,
+    "track_frames_%": 77,
+    "tracking_error_mean_px": 0.17,
+    "tracking_error_max_px": 0.83,
+    "projection_error_corners_mean_px": 0.17,
+    "projection_error_cell_centres_mean_px": 0.1,
+    "full_detections_in_track_%": 1.7,
+    "median_step_ms_track": 14.4,
+    "fps_of_the_machine_in_track": 69.5,
+    "hand_cells_f1": 0.94,
+    "transitions": [
+      [
+        1,
+        "SEARCH",
+        "LOCK",
+        "grid found"
+      ],
+      [
+        3,
+        "LOCK",
+        "READ",
+        "paper is steady"
+      ],
+      [
+        38,
+        "READ",
+        "TRACK",
+        "letters voted"
+      ]
+    ]
+  },
+  "speed": {
+    "max_speed_px_per_frame": 20
+  }
+}

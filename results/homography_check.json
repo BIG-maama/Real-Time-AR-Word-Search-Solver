@@ -1,0 +1,90 @@
+{
+  "module": "scratch/homography.py",
+  "task": "C12",
+  "compared_with": "OpenCV 4.13.0",
+  "tolerances": {
+    "four_points_matrix_max_abs": 1e-06,
+    "four_points_pixels": 0.0001,
+    "least_squares_vs_opencv_pixels": 0.25,
+    "ransac_error_vs_truth_pixels": 1.0,
+    "ransac_inliers_vs_opencv_ratio": 0.05,
+    "orb_error_vs_truth_pixels": 1.5
+  },
+  "cases": [
+    {
+      "name": "four_points_vs_getPerspectiveTransform",
+      "description": "4 real grid corners of example_2: exact DLT vs cv2.getPerspectiveTransform",
+      "matrix_max_abs_diff": 1.5916157281026244e-12,
+      "cell_centres_max_diff_px": 4.547473508864641e-13,
+      "passed": true
+    },
+    {
+      "name": "least_squares_vs_findHomography_method0",
+      "description": "144 noisy pairs (sigma 0.5 px): DLT with normalization vs cv2.findHomography(method=0)",
+      "max_diff_vs_opencv_px": 0.0055497603084103285,
+      "mean_error_vs_truth_px_mine": 0.061214796749120705,
+      "mean_error_vs_truth_px_opencv": 0.060394373629155625,
+      "passed": true
+    },
+    {
+      "name": "ransac_10pct_outliers",
+      "description": "200 pairs, 10% wrong matches: RANSAC vs cv2.findHomography(RANSAC)",
+      "outliers_total": 20,
+      "outliers_rejected_fraction": 1.0,
+      "inliers_mine": 180,
+      "inliers_opencv": 180,
+      "inliers_difference_ratio": 0.0,
+      "max_error_vs_truth_px_mine": 0.09217851784024868,
+      "max_error_vs_truth_px_opencv": 0.08777827086316303,
+      "time_ms_mine": 2.2,
+      "time_ms_opencv": 2.4,
+      "passed": true
+    },
+    {
+      "name": "ransac_30pct_outliers",
+      "description": "200 pairs, 30% wrong matches: RANSAC vs cv2.findHomography(RANSAC)",
+      "outliers_total": 66,
+      "outliers_rejected_fraction": 1.0,
+      "inliers_mine": 134,
+      "inliers_opencv": 134,
+      "inliers_difference_ratio": 0.0,
+      "max_error_vs_truth_px_mine": 0.23173914429723244,
+      "max_error_vs_truth_px_opencv": 0.22610040735977496,
+      "time_ms_mine": 8.0,
+      "time_ms_opencv": 0.7,
+      "passed": true
+    },
+    {
+      "name": "ransac_50pct_outliers",
+      "description": "200 pairs, 50% wrong matches: RANSAC vs cv2.findHomography(RANSAC)",
+      "outliers_total": 98,
+      "outliers_rejected_fraction": 1.0,
+      "inliers_mine": 102,
+      "inliers_opencv": 102,
+      "inliers_difference_ratio": 0.0,
+      "max_error_vs_truth_px_mine": 0.2001131598040987,
+      "max_error_vs_truth_px_opencv": 0.1989566029265315,
+      "time_ms_mine": 17.5,
+      "time_ms_opencv": 1.7,
+      "passed": true
+    },
+    {
+      "name": "real_orb_matches",
+      "description": "ORB matches between example_2.jpg and a perspective-warped copy (true H known)",
+      "matches": 949,
+      "inliers_mine": 587,
+      "inliers_opencv": 587,
+      "mean_error_vs_truth_px_mine": 0.17224543999558273,
+      "mean_error_vs_truth_px_opencv": 0.18184689608039586,
+      "passed": true
+    },
+    {
+      "name": "normalization_effect",
+      "description": "informational: mean error vs truth with and without coordinate normalization",
+      "mean_error_px_with_normalization": 0.10497313282936349,
+      "mean_error_px_without_normalization": 0.12053382244419046,
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

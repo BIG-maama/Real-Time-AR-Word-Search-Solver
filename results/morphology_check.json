@@ -1,0 +1,303 @@
+{
+  "module": "scratch/morphology.py",
+  "task": "C13",
+  "compared_with": "OpenCV 4.13.0",
+  "tolerances": {
+    "different_pixels": 0
+  },
+  "kernels": [
+    "rect 3x3",
+    "rect 5x5",
+    "rect 7x7",
+    "cross 3x3",
+    "cross 5x5",
+    "rect 4x4"
+  ],
+  "iterations": [
+    1,
+    2
+  ],
+  "cases": [
+    {
+      "image": "example_1_ink_mask",
+      "image_shape": [
+        679,
+        480
+      ],
+      "operation": "erosion",
+      "kernel_configs_tested": 12,
+      "different_pixels_total": 0,
+      "max_gray_difference": 0,
+      "time_ms_mine_total": 7.0,
+      "time_ms_opencv_total": 3.1,
+      "passed": true
+    },
+    {
+      "image": "example_1_ink_mask",
+      "image_shape": [
+        679,
+        480
+      ],
+      "operation": "dilation",
+      "kernel_configs_tested": 12,
+      "different_pixels_total": 0,
+      "max_gray_difference": 0,
+      "time_ms_mine_total": 6.2,
+      "time_ms_opencv_total": 1.4,
+      "passed": true
+    },
+    {
+      "image": "example_1_ink_mask",
+      "image_shape": [
+        679,
+        480
+      ],
+      "operation": "opening",
+      "kernel_configs_tested": 12,
+      "different_pixels_total": 0,
+      "max_gray_difference": 0,
+      "time_ms_mine_total": 12.4,
+      "time_ms_opencv_total": 1.9,
+      "passed": true
+    },
+    {
+      "image": "example_1_ink_mask",
+      "image_shape": [
+        679,
+        480
+      ],
+      "operation": "closing",
+      "kernel_configs_tested": 12,
+      "different_pixels_total": 0,
+      "max_gray_difference": 0,
+      "time_ms_mine_total": 12.0,
+      "time_ms_opencv_total": 1.7,
+      "passed": true
+    },
+    {
+      "image": "example_1_ink_mask",
+      "image_shape": [
+        679,
+        480
+      ],
+      "operation": "gradient",
+      "kernel_configs_tested": 12,
+      "different_pixels_total": 0,
+      "max_gray_difference": 0,
+      "time_ms_mine_total": 23.7,
+      "time_ms_opencv_total": 2.6,
+      "passed": true
+    },
+    {
+      "image": "example_2_ink_mask",
+      "image_shape": [
+        360,
+        480
+      ],
+      "operation": "erosion",
+      "kernel_configs_tested": 12,
+      "different_pixels_total": 0,
+      "max_gray_difference": 0,
+      "time_ms_mine_total": 3.7,
+      "time_ms_opencv_total": 0.5,
+      "passed": true
+    },
+    {
+      "image": "example_2_ink_mask",
+      "image_shape": [
+        360,
+        480
+      ],
+      "operation": "dilation",
+      "kernel_configs_tested": 12,
+      "different_pixels_total": 0,
+      "max_gray_difference": 0,
+      "time_ms_mine_total": 3.6,
+      "time_ms_opencv_total": 0.5,
+      "passed": true
+    },
+    {
+      "image": "example_2_ink_mask",
+      "image_shape": [
+        360,
+        480
+      ],
+      "operation": "opening",
+      "kernel_configs_tested": 12,
+      "different_pixels_total": 0,
+      "max_gray_difference": 0,
+      "time_ms_mine_total": 6.8,
+      "time_ms_opencv_total": 0.9,
+      "passed": true
+    },
+    {
+      "image": "example_2_ink_mask",
+      "image_shape": [
+        360,
+        480
+      ],
+      "operation": "closing",
+      "kernel_configs_tested": 12,
+      "different_pixels_total": 0,
+      "max_gray_difference": 0,
+      "time_ms_mine_total": 6.7,
+      "time_ms_opencv_total": 0.8,
+      "passed": true
+    },
+    {
+      "image": "example_2_ink_mask",
+      "image_shape": [
+        360,
+        480
+      ],
+      "operation": "gradient",
+      "kernel_configs_tested": 12,
+      "different_pixels_total": 0,
+      "max_gray_difference": 0,
+      "time_ms_mine_total": 12.8,
+      "time_ms_opencv_total": 1.1,
+      "passed": true
+    },
+    {
+      "image": "hand_like_mask",
+      "image_shape": [
+        240,
+        320
+      ],
+      "operation": "erosion",
+      "kernel_configs_tested": 12,
+      "different_pixels_total": 0,
+      "max_gray_difference": 0,
+      "time_ms_mine_total": 2.4,
+      "time_ms_opencv_total": 0.3,
+      "passed": true
+    },
+    {
+      "image": "hand_like_mask",
+      "image_shape": [
+        240,
+        320
+      ],
+      "operation": "dilation",
+      "kernel_configs_tested": 12,
+      "different_pixels_total": 0,
+      "max_gray_difference": 0,
+      "time_ms_mine_total": 2.4,
+      "time_ms_opencv_total": 0.3,
+      "passed": true
+    },
+    {
+      "image": "hand_like_mask",
+      "image_shape": [
+        240,
+        320
+      ],
+      "operation": "opening",
+      "kernel_configs_tested": 12,
+      "different_pixels_total": 0,
+      "max_gray_difference": 0,
+      "time_ms_mine_total": 4.5,
+      "time_ms_opencv_total": 0.5,
+      "passed": true
+    },
+    {
+      "image": "hand_like_mask",
+      "image_shape": [
+        240,
+        320
+      ],
+      "operation": "closing",
+      "kernel_configs_tested": 12,
+      "different_pixels_total": 0,
+      "max_gray_difference": 0,
+      "time_ms_mine_total": 5.0,
+      "time_ms_opencv_total": 0.5,
+      "passed": true
+    },
+    {
+      "image": "hand_like_mask",
+      "image_shape": [
+        240,
+        320
+      ],
+      "operation": "gradient",
+      "kernel_configs_tested": 12,
+      "different_pixels_total": 0,
+      "max_gray_difference": 0,
+      "time_ms_mine_total": 6.2,
+      "time_ms_opencv_total": 0.6,
+      "passed": true
+    },
+    {
+      "image": "example_2_gray",
+      "image_shape": [
+        240,
+        320
+      ],
+      "operation": "erosion",
+      "kernel_configs_tested": 12,
+      "different_pixels_total": 0,
+      "max_gray_difference": 0,
+      "time_ms_mine_total": 2.4,
+      "time_ms_opencv_total": 0.3,
+      "passed": true
+    },
+    {
+      "image": "example_2_gray",
+      "image_shape": [
+        240,
+        320
+      ],
+      "operation": "dilation",
+      "kernel_configs_tested": 12,
+      "different_pixels_total": 0,
+      "max_gray_difference": 0,
+      "time_ms_mine_total": 2.4,
+      "time_ms_opencv_total": 0.3,
+      "passed": true
+    },
+    {
+      "image": "example_2_gray",
+      "image_shape": [
+        240,
+        320
+      ],
+      "operation": "opening",
+      "kernel_configs_tested": 12,
+      "different_pixels_total": 0,
+      "max_gray_difference": 0,
+      "time_ms_mine_total": 4.7,
+      "time_ms_opencv_total": 0.5,
+      "passed": true
+    },
+    {
+      "image": "example_2_gray",
+      "image_shape": [
+        240,
+        320
+      ],
+      "operation": "closing",
+      "kernel_configs_tested": 12,
+      "different_pixels_total": 0,
+      "max_gray_difference": 0,
+      "time_ms_mine_total": 4.6,
+      "time_ms_opencv_total": 0.5,
+      "passed": true
+    },
+    {
+      "image": "example_2_gray",
+      "image_shape": [
+        240,
+        320
+      ],
+      "operation": "gradient",
+      "kernel_configs_tested": 12,
+      "different_pixels_total": 0,
+      "max_gray_difference": 0,
+      "time_ms_mine_total": 6.4,
+      "time_ms_opencv_total": 0.6,
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

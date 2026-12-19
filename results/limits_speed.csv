@@ -1,0 +1,9 @@
+px_per_frame,warm_up_frames,reached_TRACK,in_TRACK_%,grid_on_paper_%,lost_or_search_frames
+2,38,True,100,100,0
+5,37,True,100,100,0
+10,36,True,100,100,0
+20,37,True,100,93,0
+30,36,True,100,60,0
+45,37,True,100,27,0
+60,40,True,100,47,0
+90,39,True,100,0,0

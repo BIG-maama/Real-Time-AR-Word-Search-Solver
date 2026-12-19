@@ -218,7 +218,7 @@ def run(cfg: AppConfig) -> int:
     source = VideoSource(cfg.source, cfg.mirror, phone_url=cfg.phone_url, phone_index=cfg.phone_index,
                          camera_index=cfg.camera_index, width=cfg.width, height=cfg.height, loop=cfg.loop)
     print(f"[source] {source.label}  mirror={'on' if cfg.mirror else 'off'}")
-    pre = Preprocessor(cfg.illumination)
+    pre = Preprocessor(cfg.illumination, blur_ratio=0.3)
     detector = GridDetector()
     engine = make_engine(words, detector)
     if getattr(engine, "is_stand_in", False):
