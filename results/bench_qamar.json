@@ -1,0 +1,66 @@
+{
+ "name": "qamar",
+ "host": "DESKTOP-PK42MP4",
+ "cpu": "AMD64 Family 23 Model 160 Stepping 0, AuthenticAMD",
+ "os": "Windows-11-10.0.26300-SP0",
+ "python": "3.14.0",
+ "opencv": "5.1.0",
+ "numpy": "2.3.4",
+ "package": "C:\\Users\\User\\.spyder-py3\\ar_wordsearch_project\\ar_wordsearch\\reader.py",
+ "calibration_ms": 251.01644999813288,
+ "runs": 5,
+ "results": [
+  {
+   "image": "example_1.png",
+   "hash": "a6d4021fd6c7",
+   "grid": [
+    10,
+    10
+   ],
+   "median_ms": 99.02200000942685,
+   "min_ms": 85.93530001235195,
+   "rotation_ms": 497.76810000184923,
+   "letters": [
+    "ELSBKOGBCN",
+    "NGCHCERNBS",
+    "DHDUUSRBSS",
+    "MBHEBRMNEJ",
+    "CAMERAROEN",
+    "PERDTESIJL",
+    "IRVRTFDSSS",
+    "XUILGLDIRW",
+    "EXICSBTVGP",
+    "LFVRRENRDC"
+   ],
+   "accuracy": null,
+   "mean_confidence": 0.8956981557607651
+  },
+  {
+   "image": "example_2.jpg",
+   "hash": "b15ab008e1d7",
+   "grid": [
+    12,
+    12
+   ],
+   "median_ms": 224.78650000994094,
+   "min_ms": 188.5646999871824,
+   "rotation_ms": 790.8850999956485,
+   "letters": [
+    "MQLEXVGIOCAH",
+    "TOADICWPNOAQ",
+    "UXNSCLYBGRZB",
+    "SLIVFATGXNLS",
+    "YOLSJVMKSECP",
+    "NFWPSEZEORVU",
+    "FFZFRKGVRXQL",
+    "GLEXIPSDIADE",
+    "CDNBSISREISN",
+    "KDLJRJTYORGR",
+    "IEDTZADWZPHE",
+    "KREXMFILTERK"
+   ],
+   "accuracy": null,
+   "mean_confidence": 0.8787538508574168
+  }
+ ]
+}
