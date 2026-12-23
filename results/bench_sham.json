@@ -1,0 +1,118 @@
+{
+ "name": "sham",
+ "host": "DESKTOP-RL720D9",
+ "cpu": "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz",
+ "os": "Windows-10-10.0.19045-SP0",
+ "python": "3.11.4",
+ "opencv": "4.13.0",
+ "numpy": "2.3.5",
+ "package": "C:\\Users\\LENOVO\\Desktop\\New folder (3)\\Real-Time-AR-Word-Search-Solver\\ar_wordsearch\\reader.py",
+ "calibration_ms": 38.87415000644978,
+ "runs": 5,
+ "results": [
+  {
+   "image": "5856944372555911510_119.jpg",
+   "hash": "4c870db12555",
+   "grid": [
+    12,
+    12
+   ],
+   "median_ms": 41.88480001175776,
+   "min_ms": 38.93669997341931,
+   "rotation_ms": 171.00179998669773,
+   "letters": [
+    "NNBAIXISHBBN",
+    "OHSNHIXSWIHB",
+    "WMWASBVHSWWI",
+    "OMSWWZIXOSZD",
+    "MOMOOOXINBOI",
+    "IOJVXOASIJWG",
+    "HHWOOHZZOHOH",
+    "IIAZNXORVSQH",
+    "HWHBOIDHBQVI",
+    "ZHDOJMSZAIWH",
+    "ISHXWADJJBOH",
+    "JHBMBBOIXDWO"
+   ],
+   "accuracy": null,
+   "mean_confidence": 0.6770024903946452
+  },
+  {
+   "image": "example_1.png",
+   "hash": "a6d4021fd6c7",
+   "grid": [
+    10,
+    10
+   ],
+   "median_ms": 28.826399997342378,
+   "min_ms": 28.204100002767518,
+   "rotation_ms": 114.75540001993068,
+   "letters": [
+    "ELSBKOGBCN",
+    "NGCHCERNBS",
+    "DHDUUSRBSS",
+    "MBHEBRMNEJ",
+    "CAMERAROEN",
+    "PERDTESIJL",
+    "IRVRTFDSSS",
+    "XUILGLDIRW",
+    "EXICSBTVGP",
+    "LFVRRENROC"
+   ],
+   "accuracy": null,
+   "mean_confidence": 0.8239011281728744
+  },
+  {
+   "image": "example_1_rotation.png",
+   "hash": "64fa87420208",
+   "grid": [
+    10,
+    10
+   ],
+   "median_ms": 27.210399974137545,
+   "min_ms": 26.755200000479817,
+   "rotation_ms": 136.6732999740634,
+   "letters": [
+    "OOHNHHHAJJ",
+    "HDAIBSOIXH",
+    "MHIOJDJIHX",
+    "SSSOJIHAHI",
+    "JFISHIOHHH",
+    "NHOHVHHWVO",
+    "FHNWHBHHBW",
+    "SSBHSHHOHO",
+    "SBNHHOHOON",
+    "NOBOOMBSJH"
+   ],
+   "accuracy": null,
+   "mean_confidence": 0.7225060582160949
+  },
+  {
+   "image": "example_2.jpg",
+   "hash": "b15ab008e1d7",
+   "grid": [
+    12,
+    12
+   ],
+   "median_ms": 41.94729999289848,
+   "min_ms": 40.99280000082217,
+   "rotation_ms": 156.80960001191124,
+   "letters": [
+    "MQLEXVGIOCAH",
+    "TOADICWPNOAQ",
+    "UXNSCLYBGRZB",
+    "SLIVFATGXNLS",
+    "YOLSJVMKSECP",
+    "NFWPSEZEORVU",
+    "FFZFRKGVRXQL",
+    "GLEXIPSDIADE",
+    "CDNBSISREISN",
+    "KDLJRJTVORGR",
+    "IEDTZADWZPHE",
+    "KREXMFILTERK"
+   ],
+   "accuracy": null,
+   "mean_confidence": 0.7275362879865699
+  }
+ ]
+}

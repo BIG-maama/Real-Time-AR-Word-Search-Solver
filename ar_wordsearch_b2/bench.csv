@@ -1,0 +1,4 @@
+case,median_ms,max_ms
+random letters,3.1,13.0
+every cell ambiguous,3.8,4.4
+hard: letters of the words only,4.2,15.3
