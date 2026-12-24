@@ -1,10 +1,12 @@
 """T6 (A): bilinear inverse warping written with NumPy only, compared with OpenCV."""
 import ast
+import json
 from pathlib import Path
 
 import cv2
 import numpy as np
 
+from scratch.check_a import _picture, run_all
 from scratch.warping import bilinear_sample, warp_perspective_bilinear
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,7 +14,7 @@ SOURCE = ROOT / "scratch" / "warping.py"
 
 
 def _image():
-    return cv2.imread(str(ROOT / "data" / "examples" / "example_2.jpg"))
+    return _picture(color=True)[0]          # the project example when it exists, else a synthetic sheet
 
 
 def _homography():
@@ -54,3 +56,10 @@ def test_module_uses_numpy_only_and_no_pixel_loops():
     imported |= {n.module.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.module}
     assert "cv2" not in imported
     assert not [n for n in ast.walk(tree) if isinstance(n, (ast.For, ast.While))], "use vectorization, not loops"
+
+
+def test_check_script_writes_the_json_file_and_all_cases_pass(tmp_path):
+    results = run_all(tmp_path)
+    data = json.loads((tmp_path / "warping_check.json").read_text(encoding="utf-8"))
+    assert data["all_passed"] and data["cases"] and "tolerances" in data
+    assert results["warping"]["all_passed"]

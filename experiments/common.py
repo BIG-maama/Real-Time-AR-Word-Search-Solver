@@ -14,6 +14,7 @@ if str(ROOT) not in sys.path:
 from ar_wordsearch.contracts import CELL_SIZE          # noqa: E402
 from ar_wordsearch.detect import GridDetector          # noqa: E402
 from ar_wordsearch.preprocess import Preprocessor, binarize  # noqa: E402
+from experiments.accuracy import letter_accuracy       # noqa: E402
 
 
 def psnr(clean: np.ndarray, test: np.ndarray) -> float:
@@ -56,12 +57,26 @@ def load_example(name: str) -> np.ndarray:
     return img
 
 
-def readability(frame_bgr: np.ndarray, rows: int, cols: int, illumination: str = "background") -> dict:
+def _reader_accuracy(grid, truth: list[str]) -> float:
+    """Letter accuracy of person B's reader on the detected grid (NaN while the reader does not exist)."""
+    try:
+        from ar_wordsearch.reader import read_grid
+    except ImportError:
+        return float("nan")
+    return letter_accuracy(grid, truth, read_grid)
+
+
+def readability(frame_bgr: np.ndarray, rows: int, cols: int, illumination: str = "background",
+                truth: list[str] | None = None) -> dict:
     """How well can the letters be read in this (degraded) frame?
 
     Detects the grid, then in the warped grid counts the cells holding exactly one
     letter-sized blob (`cells_with_letter`, ideally 1.0) and the blobs that are
-    not letters (`noise_blobs`). If person B's reader exists its accuracy is added.
+    not letters (`noise_blobs`).
+
+    `reader_accuracy` is the share of cells whose best letter is the true letter. It needs the true
+    letters (`truth`, one string per row as printed on the paper); without them it stays NaN
+    ("not measured"). It is 0.0 when the grid was not found or was found with a wrong size.
     """
     packet = Preprocessor(illumination)(frame_bgr)
     detector = GridDetector()
@@ -69,6 +84,8 @@ def readability(frame_bgr: np.ndarray, rows: int, cols: int, illumination: str =
     out = {"detected": grid is not None, "size_ok": False, "cells_with_letter": 0.0,
            "noise_blobs": 0, "reader_accuracy": float("nan")}
     if grid is None:
+        if truth is not None:
+            out["reader_accuracy"] = 0.0
         return out
     out["size_ok"] = sorted((grid.rows, grid.cols)) == sorted((rows, cols))
     binary = binarize(grid.warped, "otsu")
@@ -88,8 +105,6 @@ def readability(frame_bgr: np.ndarray, rows: int, cols: int, illumination: str =
             noise += 1
     out["cells_with_letter"] = float((cells == 1).mean())
     out["noise_blobs"] = noise
-    try:                                                   # person B's reader, when it exists
-        from ar_wordsearch.reader import read_grid          # noqa: F401
-    except ImportError:
-        pass
+    if truth is not None:
+        out["reader_accuracy"] = _reader_accuracy(grid, truth)
     return out

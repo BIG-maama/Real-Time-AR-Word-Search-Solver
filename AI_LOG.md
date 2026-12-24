@@ -16,3 +16,8 @@ reading and testing each part.
 | A16 statusbar.py | Claude | first draft | | | tests/test_statusbar.py, visual check |
 | A17 __main__.py | Claude | first draft | | | --help, error messages |
 | A19 scratch/warping.py | Claude | first draft | | | tests/test_scratch_a.py (vs cv2.warpPerspective) |
+| T6-A scratch/check_a.py | AI assistant | checker vs cv2.warpPerspective + JSON | | | tests/test_scratch_a.py, results/warping_check.json |
+| T1 experiments/accuracy.py, common.py, filters.py | AI assistant | fix: `reader_accuracy` was NaN in every row (the reader was imported but never called) | | | tests/test_accuracy.py; re-run `python -m experiments.filters` |
+| T6-B scratch/ncc.py | AI assistant | first draft (ZNCC/NCC/SSD, FFT and direct engines) | | | tests/test_scratch_b.py, results/ncc_check.json (vs cv2.matchTemplate) |
+| T6-B scratch/components.py | AI assistant | first draft (run-based labeling + union-find) | | | tests/test_scratch_b.py, results/components_check.json (vs cv2.connectedComponentsWithStats) |
+| T6 T6_answers.md | AI assistant | draft answers for the 5 modules | | | numbers re-measured with check_b.py / check_c.py; rewrite in own words |

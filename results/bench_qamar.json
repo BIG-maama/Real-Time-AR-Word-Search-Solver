@@ -7,9 +7,36 @@
  "opencv": "5.1.0",
  "numpy": "2.3.4",
  "package": "C:\\Users\\User\\.spyder-py3\\ar_wordsearch_project\\ar_wordsearch\\reader.py",
- "calibration_ms": 251.01644999813288,
+ "calibration_ms": 236.05654999846593,
  "runs": 5,
  "results": [
+  {
+   "image": "5856944372555911510_119.jpg",
+   "hash": "4c870db12555",
+   "grid": [
+    12,
+    12
+   ],
+   "median_ms": 226.54399999737507,
+   "min_ms": 167.0012999966275,
+   "rotation_ms": 923.4632000006968,
+   "letters": [
+    "NNBXIXISHBQN",
+    "DHJNBIXJJIVJ",
+    "VMVAJQVHSVJI",
+    "QXSVWJTXDJZJ",
+    "MOMDDQXINBOI",
+    "TOSVXOASIJJD",
+    "QBWQQJJZOHOO",
+    "IIAZNXOVVJQH",
+    "VJHJOIDHBQVI",
+    "ZHJDSXJZXIVQ",
+    "ISHXJXDJJVOJ",
+    "SHQMQBOIXDJO"
+   ],
+   "accuracy": null,
+   "mean_confidence": 0.7628756699462732
+  },
   {
    "image": "example_1.png",
    "hash": "a6d4021fd6c7",
@@ -17,9 +44,9 @@
     10,
     10
    ],
-   "median_ms": 99.02200000942685,
-   "min_ms": 85.93530001235195,
-   "rotation_ms": 497.76810000184923,
+   "median_ms": 105.2071000012802,
+   "min_ms": 80.92009999381844,
+   "rotation_ms": 443.6290999947232,
    "letters": [
     "ELSBKOGBCN",
     "NGCHCERNBS",
@@ -36,15 +63,40 @@
    "mean_confidence": 0.8956981557607651
   },
   {
+   "image": "example_1_rotation.png",
+   "hash": "64fa87420208",
+   "grid": [
+    10,
+    10
+   ],
+   "median_ms": 105.39310000604019,
+   "min_ms": 84.25059999717632,
+   "rotation_ms": 452.4394000036409,
+   "letters": [
+    "JONNJNNAJJ",
+    "BCAIBSJIXJ",
+    "MNIOJCJIDX",
+    "SSSOJINANI",
+    "JFISJIONJB",
+    "NJONVNJWVJ",
+    "FJNWNBJHBW",
+    "SSBNSQQOHO",
+    "SBNNJJHJON",
+    "NJBCOXBSJJ"
+   ],
+   "accuracy": null,
+   "mean_confidence": 0.747304248213768
+  },
+  {
    "image": "example_2.jpg",
    "hash": "b15ab008e1d7",
    "grid": [
     12,
     12
    ],
-   "median_ms": 224.78650000994094,
-   "min_ms": 188.5646999871824,
-   "rotation_ms": 790.8850999956485,
+   "median_ms": 107.72539999743458,
+   "min_ms": 100.65700000268407,
+   "rotation_ms": 565.1765000002342,
    "letters": [
     "MQLEXVGIOCAH",
     "TOADICWPNOAQ",
@@ -61,6 +113,281 @@
    ],
    "accuracy": null,
    "mean_confidence": 0.8787538508574168
+  },
+  {
+   "image": "snap_20261224_093849_00412.png",
+   "hash": "6959ad984897",
+   "grid": [
+    10,
+    10
+   ],
+   "median_ms": 164.42090000055032,
+   "min_ms": 98.07390000059968,
+   "rotation_ms": 282.91790000366746,
+   "letters": [
+    "ZWWMZJWSAU",
+    "UMWWWWWQCO",
+    "MZOZOHWHWQ",
+    "GQQEWWOOHZ",
+    "OWWQAWWJWW",
+    "WCJBQHHCWQ",
+    "MTJWWOQJUQ",
+    "WUOTEQWHHP",
+    "JCTMAWQJMW",
+    "WZOECAHMWJ"
+   ],
+   "accuracy": 99.0,
+   "mean_confidence": 0.4797577464580536
+  },
+  {
+   "image": "snap_20261224_093856_00476.png",
+   "hash": "b8aa9df1ae7f",
+   "grid": [
+    10,
+    10
+   ],
+   "median_ms": 63.135699994745664,
+   "min_ms": 62.624699996376876,
+   "rotation_ms": 294.1826000023866,
+   "letters": [
+    "ELSBKOGBCN",
+    "NGCHCERNBS",
+    "DHDUUSRBSS",
+    "MBHEBRMNEJ",
+    "CAMERAROEN",
+    "PERDTESIJL",
+    "IRVRTFDSSS",
+    "XUILGLDIRW",
+    "EXICSBTVGP",
+    "LFVRRENROC"
+   ],
+   "accuracy": 99.0,
+   "mean_confidence": 0.8846306651830673
+  },
+  {
+   "image": "snap_20261224_093901_00509.png",
+   "hash": "8aa6edb2cb4d",
+   "grid": [
+    10,
+    10
+   ],
+   "median_ms": 67.95119999878807,
+   "min_ms": 66.62919999507722,
+   "rotation_ms": 278.91900000395253,
+   "letters": [
+    "ELSBKOGBCN",
+    "NGCHCERNBS",
+    "DHDUUSRBSS",
+    "MBHEBRMNEJ",
+    "CAMERAROEN",
+    "PERDTESIJL",
+    "IRVRTFDSSS",
+    "XUILGLDIRW",
+    "EXICSBTVGP",
+    "LFVRRENROC"
+   ],
+   "accuracy": 99.0,
+   "mean_confidence": 0.8820054167509079
+  },
+  {
+   "image": "snap_20261224_093941_00995.png",
+   "hash": "8a897ee04d83",
+   "grid": [
+    10,
+    10
+   ],
+   "median_ms": 65.52659999579191,
+   "min_ms": 64.14550000044983,
+   "rotation_ms": 270.0987999996869,
+   "letters": [
+    "CMWHTCCOZM",
+    "WWCPMPWTCC",
+    "WHHWPZTOCW",
+    "PCCTOMMCTG",
+    "WMCHHPWCCX",
+    "MWCTMPTMMO",
+    "ZHOOMTZTTC",
+    "PWHMHOZWZB",
+    "OCAWCMMMWC",
+    "CPSMCWWMMZ"
+   ],
+   "accuracy": 98.0,
+   "mean_confidence": 0.46238749861717227
+  },
+  {
+   "image": "snap_20261224_094002_01138.png",
+   "hash": "5d2f0efbda4d",
+   "grid": [
+    10,
+    10
+   ],
+   "median_ms": 65.33510000008391,
+   "min_ms": 61.07749999500811,
+   "rotation_ms": 268.6327999981586,
+   "letters": [
+    "CMMHTCCOZM",
+    "WWCWMPWTCC",
+    "WHHWPCTOCW",
+    "PCCTOMMCTW",
+    "TMCHHPWCCX",
+    "MWCTMPTWMO",
+    "ZHOOWTZTXC",
+    "PWHMHOZWZB",
+    "OCPWCMMMWC",
+    "CPSWCWCMML"
+   ],
+   "accuracy": 97.0,
+   "mean_confidence": 0.46590668261051177
+  },
+  {
+   "image": "snap_20261224_094020_01304.png",
+   "hash": "d0a890bc9db1",
+   "grid": [
+    10,
+    10
+   ],
+   "median_ms": 93.15529999730643,
+   "min_ms": 78.08079999813344,
+   "rotation_ms": 390.20069999969564,
+   "letters": [
+    "JOBNJNBASJ",
+    "QOAIBSJIXS",
+    "MBIOJGJIQX",
+    "SSSOSIBABI",
+    "JFISJIOBJB",
+    "NJONVNJWVJ",
+    "FJNWHBJHBW",
+    "SSBNSDDOHO",
+    "SBNBJJHJGN",
+    "NJBCOXBSJJ"
+   ],
+   "accuracy": 99.0,
+   "mean_confidence": 0.7447042328119278
+  },
+  {
+   "image": "snap_20261224_094022_01314.png",
+   "hash": "53bd603e82ca",
+   "grid": [
+    10,
+    10
+   ],
+   "median_ms": 95.20080000220332,
+   "min_ms": 85.37219999561785,
+   "rotation_ms": 292.7579999959562,
+   "letters": [
+    "JOBNJNBASJ",
+    "QOAIBSJIXS",
+    "MBIOJGJIQX",
+    "SSSOSIBABI",
+    "JFISJIOBJB",
+    "NJONVNJWVJ",
+    "FJNWBBJHBW",
+    "SSBBSDDOHO",
+    "SBNNJJHJGN",
+    "NJBCOXBSJJ"
+   ],
+   "accuracy": 99.0,
+   "mean_confidence": 0.746008751988411
+  },
+  {
+   "image": "snap_20261224_094029_01362.png",
+   "hash": "71ef4e0604c9",
+   "grid": [
+    10,
+    10
+   ],
+   "median_ms": 61.18319999950472,
+   "min_ms": 60.602099998504855,
+   "rotation_ms": 260.7032000014442,
+   "letters": [
+    "JOBNJBBAJJ",
+    "QOAIBSJIXJ",
+    "MBIOJCJIQX",
+    "SSSOJIBABI",
+    "JFISJIOBJB",
+    "NJOBVNJWVJ",
+    "FJNWBBJHBW",
+    "SSBNSDQOHO",
+    "SBNBJJHJCN",
+    "NJBCOXBSJJ"
+   ],
+   "accuracy": 100.0,
+   "mean_confidence": 0.7449697113037109
+  },
+  {
+   "image": "snap_20261224_094207_02568.png",
+   "hash": "d32d0397cd10",
+   "grid": [
+    10,
+    10
+   ],
+   "median_ms": 63.72730000293814,
+   "min_ms": 63.33920000179205,
+   "rotation_ms": 290.86370000004536,
+   "letters": [
+    "WMWHWORPKA",
+    "PWCPMPPSQB",
+    "KWHWPQTPWP",
+    "WOCPOWWAWA",
+    "APOHHPPCOY",
+    "MWCWMWPPPQ",
+    "WHOOPARAWA",
+    "AWWWWOWPWW",
+    "OOPWWPMPQA",
+    "OTEAPAWWAP"
+   ],
+   "accuracy": 63.0,
+   "mean_confidence": 0.5443382573127746
+  },
+  {
+   "image": "snap_20261224_094243_02924.png",
+   "hash": "94fb6a1cb9fe",
+   "grid": [
+    10,
+    10
+   ],
+   "median_ms": 62.80720000358997,
+   "min_ms": 62.04050000087591,
+   "rotation_ms": 257.7019999953336,
+   "letters": [
+    "CMWMQGKOTM",
+    "WWCAMPPTCM",
+    "KWWWPRTOGW",
+    "AGCPOMMCTP",
+    "AWGHHPWCOF",
+    "MBMMMWPWMQ",
+    "ZHOOWPKPPG",
+    "AWWWWOAWTW",
+    "OOPWWMMWPO",
+    "OTSWCTWWWW"
+   ],
+   "accuracy": 92.0,
+   "mean_confidence": 0.5577993935346603
+  },
+  {
+   "image": "snap_20261224_094438_04113.png",
+   "hash": "1e182ec0a668",
+   "grid": [
+    10,
+    10
+   ],
+   "median_ms": 65.65520000003744,
+   "min_ms": 65.47370000043884,
+   "rotation_ms": 267.52549999946496,
+   "letters": [
+    "WWPWPWPBAA",
+    "UMWWWWAWQQ",
+    "OKWAOWWAPK",
+    "OAASQWQOPR",
+    "OWWAWWWWPW",
+    "WUJOWWHQWW",
+    "BTPWWOAWOA",
+    "WUOTRWWHVW",
+    "WGTOAWWQWW",
+    "WXOSUAWWWW"
+   ],
+   "accuracy": 68.0,
+   "mean_confidence": 0.5553045731782913
   }
  ]
 }

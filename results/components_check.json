@@ -1,0 +1,192 @@
+{
+  "module": "scratch/components.py",
+  "task": "T6-B",
+  "compared_with": "OpenCV 5.0.0",
+  "tolerances": {
+    "different_components": 0
+  },
+  "note": "for 8-connectivity OpenCV numbers the components in the order of a 2x2 block scan; the components themselves (pixels, area, box, centroid) must be identical",
+  "cases": [
+    {
+      "image": "synthetic_letter_sheet_ink",
+      "image_shape": [
+        500,
+        500
+      ],
+      "connectivity": 4,
+      "components": 144,
+      "same_components_as_opencv": true,
+      "label_numbers_identical": true,
+      "problem": "",
+      "time_ms_mine": 6.2,
+      "time_ms_opencv": 1.36,
+      "passed": true
+    },
+    {
+      "image": "synthetic_letter_sheet_ink",
+      "image_shape": [
+        500,
+        500
+      ],
+      "connectivity": 8,
+      "components": 144,
+      "same_components_as_opencv": true,
+      "label_numbers_identical": false,
+      "problem": "",
+      "time_ms_mine": 5.4,
+      "time_ms_opencv": 0.91,
+      "passed": true
+    },
+    {
+      "image": "hand_like",
+      "image_shape": [
+        240,
+        320
+      ],
+      "connectivity": 4,
+      "components": 608,
+      "same_components_as_opencv": true,
+      "label_numbers_identical": true,
+      "problem": "",
+      "time_ms_mine": 1.3,
+      "time_ms_opencv": 0.38,
+      "passed": true
+    },
+    {
+      "image": "hand_like",
+      "image_shape": [
+        240,
+        320
+      ],
+      "connectivity": 8,
+      "components": 593,
+      "same_components_as_opencv": true,
+      "label_numbers_identical": false,
+      "problem": "",
+      "time_ms_mine": 1.2,
+      "time_ms_opencv": 0.37,
+      "passed": true
+    },
+    {
+      "image": "nested_frames",
+      "image_shape": [
+        121,
+        121
+      ],
+      "connectivity": 4,
+      "components": 30,
+      "same_components_as_opencv": true,
+      "label_numbers_identical": true,
+      "problem": "",
+      "time_ms_mine": 1.6,
+      "time_ms_opencv": 0.15,
+      "passed": true
+    },
+    {
+      "image": "nested_frames",
+      "image_shape": [
+        121,
+        121
+      ],
+      "connectivity": 8,
+      "components": 30,
+      "same_components_as_opencv": true,
+      "label_numbers_identical": true,
+      "problem": "",
+      "time_ms_mine": 1.6,
+      "time_ms_opencv": 0.11,
+      "passed": true
+    },
+    {
+      "image": "random_density_0.1",
+      "image_shape": [
+        200,
+        260
+      ],
+      "connectivity": 4,
+      "components": 4249,
+      "same_components_as_opencv": true,
+      "label_numbers_identical": true,
+      "problem": "",
+      "time_ms_mine": 1.2,
+      "time_ms_opencv": 0.45,
+      "passed": true
+    },
+    {
+      "image": "random_density_0.1",
+      "image_shape": [
+        200,
+        260
+      ],
+      "connectivity": 8,
+      "components": 3352,
+      "same_components_as_opencv": true,
+      "label_numbers_identical": false,
+      "problem": "",
+      "time_ms_mine": 1.5,
+      "time_ms_opencv": 0.38,
+      "passed": true
+    },
+    {
+      "image": "random_density_0.4",
+      "image_shape": [
+        200,
+        260
+      ],
+      "connectivity": 4,
+      "components": 5631,
+      "same_components_as_opencv": true,
+      "label_numbers_identical": true,
+      "problem": "",
+      "time_ms_mine": 4.1,
+      "time_ms_opencv": 0.55,
+      "passed": true
+    },
+    {
+      "image": "random_density_0.4",
+      "image_shape": [
+        200,
+        260
+      ],
+      "connectivity": 8,
+      "components": 921,
+      "same_components_as_opencv": true,
+      "label_numbers_identical": false,
+      "problem": "",
+      "time_ms_mine": 5.4,
+      "time_ms_opencv": 0.48,
+      "passed": true
+    },
+    {
+      "image": "random_density_0.6",
+      "image_shape": [
+        200,
+        260
+      ],
+      "connectivity": 4,
+      "components": 1487,
+      "same_components_as_opencv": true,
+      "label_numbers_identical": true,
+      "problem": "",
+      "time_ms_mine": 5.0,
+      "time_ms_opencv": 0.43,
+      "passed": true
+    },
+    {
+      "image": "random_density_0.6",
+      "image_shape": [
+        200,
+        260
+      ],
+      "connectivity": 8,
+      "components": 29,
+      "same_components_as_opencv": true,
+      "label_numbers_identical": true,
+      "problem": "",
+      "time_ms_mine": 6.4,
+      "time_ms_opencv": 0.45,
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

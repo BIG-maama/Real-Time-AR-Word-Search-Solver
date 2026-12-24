@@ -1,0 +1,40 @@
+{
+  "frame_index": 412,
+  "state": "TRACK",
+  "fps": 9.0,
+  "blurry": false,
+  "grid_rows": 10,
+  "grid_cols": 10,
+  "corners": [
+    [
+      357.79998779296875,
+      3.0999999046325684
+    ],
+    [
+      814.5999755859375,
+      70.0999984741211
+    ],
+    [
+      695.5999755859375,
+      572.7000122070312
+    ],
+    [
+      227.10000610351562,
+      451.3999938964844
+    ]
+  ],
+  "ground_truth": [
+    "ELSBKQGBCN",
+    "NGCHCERNBS",
+    "DHDUUSRBSS",
+    "MBHEBRMNEJ",
+    "CAMERAROEN",
+    "PERDTESIJL",
+    "IRVRTFDSSS",
+    "XUILGLDIRW",
+    "EXICSBTVGP",
+    "LFVRRENROC"
+  ],
+  "notes": "",
+  "ground_truth_note": "letters of example_1 as printed (unrotated)"
+}

@@ -1,0 +1,423 @@
+{
+  "module": "scratch/ncc.py",
+  "task": "T6-B",
+  "compared_with": "OpenCV 5.0.0",
+  "tolerances": {
+    "zncc_ncc_vs_opencv_max_abs": 0.001,
+    "ssd_vs_opencv_relative_to_max": 0.0001,
+    "best_position": 0
+  },
+  "cases": [
+    {
+      "name": "project_picture_patch",
+      "description": "synthetic letter sheet: image (500, 500) px, template (32, 32) px",
+      "comparisons": [
+        {
+          "method": "zncc",
+          "engine": "fft",
+          "max_diff": 4.208264986552135e-05,
+          "limit": 0.001,
+          "best_position_mine": [
+            125,
+            125
+          ],
+          "best_position_opencv": [
+            125,
+            125
+          ],
+          "time_ms_mine": 19.3,
+          "passed": true
+        },
+        {
+          "method": "zncc",
+          "engine": "direct",
+          "max_diff": 4.20826498648344e-05,
+          "limit": 0.001,
+          "best_position_mine": [
+            125,
+            125
+          ],
+          "best_position_opencv": [
+            125,
+            125
+          ],
+          "time_ms_mine": 63.4,
+          "passed": true
+        },
+        {
+          "method": "ncc",
+          "engine": "fft",
+          "max_diff": 4.788995354720882e-07,
+          "limit": 0.001,
+          "best_position_mine": [
+            125,
+            125
+          ],
+          "best_position_opencv": [
+            125,
+            125
+          ],
+          "time_ms_mine": 7.8,
+          "passed": true
+        },
+        {
+          "method": "ncc",
+          "engine": "direct",
+          "max_diff": 4.788995354720882e-07,
+          "limit": 0.001,
+          "best_position_mine": [
+            125,
+            125
+          ],
+          "best_position_opencv": [
+            125,
+            125
+          ],
+          "time_ms_mine": 72.0,
+          "passed": true
+        },
+        {
+          "method": "ssd",
+          "engine": "fft",
+          "max_diff": 3.0104717423905555e-06,
+          "limit": 0.0001,
+          "best_position_mine": [
+            125,
+            125
+          ],
+          "best_position_opencv": [
+            125,
+            125
+          ],
+          "time_ms_mine": 7.4,
+          "passed": true
+        },
+        {
+          "method": "ssd",
+          "engine": "direct",
+          "max_diff": 3.0104717423905555e-06,
+          "limit": 0.0001,
+          "best_position_mine": [
+            125,
+            125
+          ],
+          "best_position_opencv": [
+            125,
+            125
+          ],
+          "time_ms_mine": 57.0,
+          "passed": true
+        }
+      ],
+      "time_ms_opencv_zncc": 2.7,
+      "passed": true
+    },
+    {
+      "name": "noise_picture",
+      "description": "random noise, non-square template: image (120, 90) px, template (23, 17) px",
+      "comparisons": [
+        {
+          "method": "zncc",
+          "engine": "fft",
+          "max_diff": 7.366484251758454e-07,
+          "limit": 0.001,
+          "best_position_mine": [
+            37,
+            27
+          ],
+          "best_position_opencv": [
+            37,
+            27
+          ],
+          "time_ms_mine": 0.5,
+          "passed": true
+        },
+        {
+          "method": "zncc",
+          "engine": "direct",
+          "max_diff": 7.366484251758454e-07,
+          "limit": 0.001,
+          "best_position_mine": [
+            37,
+            27
+          ],
+          "best_position_opencv": [
+            37,
+            27
+          ],
+          "time_ms_mine": 1.2,
+          "passed": true
+        },
+        {
+          "method": "ncc",
+          "engine": "fft",
+          "max_diff": 2.6994868806973216e-07,
+          "limit": 0.001,
+          "best_position_mine": [
+            82,
+            4
+          ],
+          "best_position_opencv": [
+            82,
+            4
+          ],
+          "time_ms_mine": 0.3,
+          "passed": true
+        },
+        {
+          "method": "ncc",
+          "engine": "direct",
+          "max_diff": 2.6994868806973216e-07,
+          "limit": 0.001,
+          "best_position_mine": [
+            82,
+            4
+          ],
+          "best_position_opencv": [
+            82,
+            4
+          ],
+          "time_ms_mine": 1.1,
+          "passed": true
+        },
+        {
+          "method": "ssd",
+          "engine": "fft",
+          "max_diff": 5.829603038744018e-07,
+          "limit": 0.0001,
+          "best_position_mine": [
+            41,
+            7
+          ],
+          "best_position_opencv": [
+            41,
+            7
+          ],
+          "time_ms_mine": 0.3,
+          "passed": true
+        },
+        {
+          "method": "ssd",
+          "engine": "direct",
+          "max_diff": 5.829603035124525e-07,
+          "limit": 0.0001,
+          "best_position_mine": [
+            41,
+            7
+          ],
+          "best_position_opencv": [
+            41,
+            7
+          ],
+          "time_ms_mine": 1.0,
+          "passed": true
+        }
+      ],
+      "time_ms_opencv_zncc": 0.1,
+      "passed": true
+    },
+    {
+      "name": "letter_in_padded_cell",
+      "description": "36 x 36 cell, 32 x 32 template (the reader's case): image (36, 36) px, template (32, 32) px",
+      "comparisons": [
+        {
+          "method": "zncc",
+          "engine": "fft",
+          "max_diff": 2.5196611597166907e-07,
+          "limit": 0.001,
+          "best_position_mine": [
+            2,
+            2
+          ],
+          "best_position_opencv": [
+            2,
+            2
+          ],
+          "time_ms_mine": 0.2,
+          "passed": true
+        },
+        {
+          "method": "zncc",
+          "engine": "direct",
+          "max_diff": 2.519661161937137e-07,
+          "limit": 0.001,
+          "best_position_mine": [
+            2,
+            2
+          ],
+          "best_position_opencv": [
+            2,
+            2
+          ],
+          "time_ms_mine": 0.1,
+          "passed": true
+        },
+        {
+          "method": "ncc",
+          "engine": "fft",
+          "max_diff": 1.558520767996896e-07,
+          "limit": 0.001,
+          "best_position_mine": [
+            2,
+            2
+          ],
+          "best_position_opencv": [
+            2,
+            2
+          ],
+          "time_ms_mine": 0.1,
+          "passed": true
+        },
+        {
+          "method": "ncc",
+          "engine": "direct",
+          "max_diff": 1.558520767996896e-07,
+          "limit": 0.001,
+          "best_position_mine": [
+            2,
+            2
+          ],
+          "best_position_opencv": [
+            2,
+            2
+          ],
+          "time_ms_mine": 0.1,
+          "passed": true
+        },
+        {
+          "method": "ssd",
+          "engine": "fft",
+          "max_diff": 4.6883710114269665e-07,
+          "limit": 0.0001,
+          "best_position_mine": [
+            2,
+            2
+          ],
+          "best_position_opencv": [
+            2,
+            2
+          ],
+          "time_ms_mine": 0.1,
+          "passed": true
+        },
+        {
+          "method": "ssd",
+          "engine": "direct",
+          "max_diff": 4.6883710114269665e-07,
+          "limit": 0.0001,
+          "best_position_mine": [
+            2,
+            2
+          ],
+          "best_position_opencv": [
+            2,
+            2
+          ],
+          "time_ms_mine": 0.1,
+          "passed": true
+        }
+      ],
+      "time_ms_opencv_zncc": 0.0,
+      "passed": true
+    },
+    {
+      "name": "light_change",
+      "description": "synthetic letter sheet: template cut from the image, search in 0.5*I + 70",
+      "true_position": [
+        166,
+        166
+      ],
+      "same_light": {
+        "zncc": {
+          "best_position": [
+            166,
+            166
+          ],
+          "score_there": 1.0000000000000002,
+          "score_at_true_position": 1.0000000000000002,
+          "found_the_true_place": true
+        },
+        "ncc": {
+          "best_position": [
+            166,
+            166
+          ],
+          "score_there": 1.0,
+          "score_at_true_position": 1.0,
+          "found_the_true_place": true
+        },
+        "ssd": {
+          "best_position": [
+            166,
+            166
+          ],
+          "score_there": 0.0,
+          "score_at_true_position": 0.0,
+          "found_the_true_place": true
+        }
+      },
+      "gain_0.5_bias_70": {
+        "zncc": {
+          "best_position": [
+            166,
+            166
+          ],
+          "score_there": 1.0000000000000004,
+          "score_at_true_position": 1.0000000000000004,
+          "found_the_true_place": true
+        },
+        "ncc": {
+          "best_position": [
+            166,
+            166
+          ],
+          "score_there": 0.9962506809349999,
+          "score_at_true_position": 0.9962506809349999,
+          "found_the_true_place": true
+        },
+        "ssd": {
+          "best_position": [
+            166,
+            166
+          ],
+          "score_there": 1870829.5,
+          "score_at_true_position": 1870829.5,
+          "found_the_true_place": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "letters_zncc_vs_ssd",
+      "description": "26 letters in FONT_HERSHEY_COMPLEX against templates in FONT_HERSHEY_SIMPLEX (+-2 px shift allowed, noise sigma 6), under different light",
+      "accuracy": {
+        "clean": {
+          "zncc": "26/26",
+          "ssd": "26/26"
+        },
+        "darker_gain_0.4": {
+          "zncc": "26/26",
+          "ssd": "14/26"
+        },
+        "brighter_bias_+90": {
+          "zncc": "26/26",
+          "ssd": "23/26"
+        },
+        "gain_0.5_bias_+60": {
+          "zncc": "26/26",
+          "ssd": "26/26"
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "speed_1280x720_template_32x32",
+      "description": "ZNCC of a 32 x 32 template over a 1280 x 720 picture",
+      "time_ms_fft": 52.2,
+      "time_ms_direct": 249.0,
+      "time_ms_opencv": 12.5,
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

@@ -122,7 +122,7 @@ def cmd_run(args) -> int:
     from ar_wordsearch.detect import GridDetector
     from ar_wordsearch.preprocess import Preprocessor
     from ar_wordsearch.words_io import read_words_file
-
+    from experiments.accuracy import letter_accuracy
     images = collect_images(args.images)
     if not images:
         raise SystemExit("no images found: use --images")
@@ -155,7 +155,8 @@ def cmd_run(args) -> int:
             reader.detect_rotation(grid, words)
             rot_ms = (time.perf_counter() - t0) * 1000
         letters = ["".join(c.letter for c in row) for row in read.cells]
-        acc = accuracy(letters, ground_truth(path))
+        truth = ground_truth(path)
+        acc = None if truth is None else 100.0 * letter_accuracy(grid, truth, reader.read_grid)
         results.append({"image": path.name, "hash": file_hash(path), "grid": [grid.rows, grid.cols],
                         "median_ms": statistics.median(times), "min_ms": min(times), "rotation_ms": rot_ms,
                         "letters": letters, "accuracy": acc,

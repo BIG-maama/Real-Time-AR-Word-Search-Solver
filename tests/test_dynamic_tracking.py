@@ -110,8 +110,9 @@ def test_the_same_sheet_comes_back_turned_and_keeps_its_words():
     first_lock = min(np.linalg.norm(machine.grid.corners - np.roll(expected, -k, axis=0), axis=1).mean()
                      for k in range(4))
     exact = np.linalg.norm(machine.grid.corners - expected, axis=1).mean()
-    assert first_lock < 3.0
-    assert exact < 3.0, "the sheet came back with another orientation: the found words would be on the wrong cells"
+    tol = 0.15 * np.linalg.norm(expected[1] - expected[0]) / machine.grid.cols
+    assert first_lock < tol
+    assert exact < tol, "the sheet came back with another orientation: the found words would be on the wrong cells"
     assert reads_before == backend.reads
 
 

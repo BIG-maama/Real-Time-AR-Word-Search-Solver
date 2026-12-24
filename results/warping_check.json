@@ -1,0 +1,94 @@
+{
+  "module": "scratch/warping.py",
+  "task": "T6-A",
+  "compared_with": "OpenCV 5.1.0",
+  "tolerances": {
+    "mean_gray_difference": 0.5,
+    "max_gray_difference": 2,
+    "identity_max_difference": 0
+  },
+  "cases": [
+    {
+      "name": "project_grid_gray",
+      "description": "example_2.jpg: the real grid homography (frame -> 600 x 600 rectified grid), gray",
+      "output_size": [
+        600,
+        600
+      ],
+      "mean_gray_difference": 0.00019,
+      "max_gray_difference": 1,
+      "pixels_different_percent": 0.0194,
+      "pixels_different_by_more_than_1_percent": 0.0,
+      "time_ms_mine": 150.1,
+      "time_ms_opencv": 17.45,
+      "passed": true
+    },
+    {
+      "name": "project_grid_color",
+      "description": "example_2.jpg: the same warp on a 3-channel picture",
+      "output_size": [
+        600,
+        600
+      ],
+      "mean_gray_difference": 0.00019,
+      "max_gray_difference": 1,
+      "pixels_different_percent": 0.0194,
+      "pixels_different_by_more_than_1_percent": 0.0,
+      "time_ms_mine": 618.9,
+      "time_ms_opencv": 5.21,
+      "passed": true
+    },
+    {
+      "name": "rotation_with_outside_pixels",
+      "description": "rotate 17 degrees and shrink: part of the output comes from outside the source (border = 0)",
+      "output_size": [
+        900,
+        700
+      ],
+      "mean_gray_difference": 9e-05,
+      "max_gray_difference": 1,
+      "pixels_different_percent": 0.0093,
+      "pixels_different_by_more_than_1_percent": 0.0,
+      "time_ms_mine": 1289.3,
+      "time_ms_opencv": 9.41,
+      "passed": true
+    },
+    {
+      "name": "strong_perspective",
+      "description": "strong perspective (the output corners are far from a parallelogram)",
+      "output_size": [
+        640,
+        480
+      ],
+      "mean_gray_difference": 7e-05,
+      "max_gray_difference": 1,
+      "pixels_different_percent": 0.0065,
+      "pixels_different_by_more_than_1_percent": 0.0,
+      "time_ms_mine": 151.5,
+      "time_ms_opencv": 1.72,
+      "passed": true
+    },
+    {
+      "name": "identity",
+      "description": "H = identity must give the same picture",
+      "max_gray_difference": 0,
+      "passed": true
+    },
+    {
+      "name": "four_pixels_centre",
+      "description": "[[0,100],[200,40]] sampled at (0.5, 0.5): all weights 0.25 -> 85",
+      "value": 85.0,
+      "passed": true
+    },
+    {
+      "name": "vectorization_speed",
+      "description": "200 x 200 output: two Python loops over the pixels vs NumPy arrays",
+      "time_ms_python_loops": 1481.9,
+      "time_ms_vectorized": 10.2,
+      "speedup": 145.3,
+      "same_result_max_difference": 0,
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

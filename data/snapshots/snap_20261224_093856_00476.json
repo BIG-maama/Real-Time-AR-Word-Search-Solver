@@ -1,0 +1,40 @@
+{
+  "frame_index": 476,
+  "state": "READ",
+  "fps": 7.8,
+  "blurry": false,
+  "grid_rows": 10,
+  "grid_cols": 10,
+  "corners": [
+    [
+      416.20001220703125,
+      311.8999938964844
+    ],
+    [
+      736.7999877929688,
+      76.9000015258789
+    ],
+    [
+      1019.2999877929688,
+      357.1000061035156
+    ],
+    [
+      648.5999755859375,
+      647.5999755859375
+    ]
+  ],
+  "ground_truth": [
+    "ELSBKQGBCN",
+    "NGCHCERNBS",
+    "DHDUUSRBSS",
+    "MBHEBRMNEJ",
+    "CAMERAROEN",
+    "PERDTESIJL",
+    "IRVRTFDSSS",
+    "XUILGLDIRW",
+    "EXICSBTVGP",
+    "LFVRRENROC"
+  ],
+  "notes": "",
+  "ground_truth_note": "letters of example_1 as printed (unrotated)"
+}
