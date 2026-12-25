@@ -1,0 +1,4 @@
+image,grid,rotation,cells,correct_with_holes,correct_without_holes,accuracy
+example_1.png,10x10,0,100,99,99,0.990
+example_1_rotation.png,10x10,180,100,99,99,0.990
+example_2.jpg,12x12,0,144,143,137,0.993
