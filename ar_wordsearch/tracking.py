@@ -135,7 +135,7 @@ class TrackerStats:
 class PaperTracker:
     """Lucas-Kanade tracking + RANSAC homography, with ORB fallback against the reference grid."""
 
-    def __init__(self, max_points: int = 250, min_points: int = 14, replenish_below: int = 90,
+    def __init__(self, max_points: int = 160, min_points: int = 14, replenish_below: int = 70,
                  ransac_px: float = 4.0, max_error: float = 5.0, fb_tolerance: float = 2.5,
                  min_distance: int = 8):
         self.max_points = max_points

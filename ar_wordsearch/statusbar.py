@@ -63,9 +63,8 @@ def draw_status(frame: np.ndarray, words: list[str], matches: list[WordMatch],
     bar_h = 40 + 38 * rows
     top = height - bar_h
 
-    overlay = frame.copy()
-    cv2.rectangle(overlay, (0, top), (width, height), NAVY, -1)
-    cv2.addWeighted(overlay, 0.88, frame, 0.12, 0, dst=frame)
+    bar = frame[max(0, top):]                      # blend only the bar, not the whole picture
+    cv2.addWeighted(np.full_like(bar, NAVY), 0.88, bar, 0.12, 0, dst=bar)
 
     by_word = {m.word: m for m in matches}
     found = sum(1 for w in words if by_word.get(w) and by_word[w].found)

@@ -124,9 +124,8 @@ class OverlayRenderer:
         projected = cv2.warpPerspective(canvas, shift @ grid.H_inv, (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR)
 
         roi = frame[y0:y1, x0:x1]
-        alpha = projected[:, :, 3:4].astype(np.float32) / 255.0
-        mixed = roi.astype(np.float32) * (1.0 - alpha) + projected[:, :, :3].astype(np.float32)
-        roi[:] = np.clip(mixed + 0.5, 0, 255).astype(np.uint8)
+        keep = cv2.cvtColor(255 - projected[:, :, 3], cv2.COLOR_GRAY2BGR)     # integer blend: much faster
+        cv2.add(cv2.multiply(roi, keep, scale=1 / 255.0), projected[:, :, :3], dst=roi)
         return frame
 
 
