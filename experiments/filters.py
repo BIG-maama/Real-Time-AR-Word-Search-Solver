@@ -71,6 +71,8 @@ def truths() -> dict:
     from tests.ground_truth import EXAMPLE_1_LETTERS
     _, letters, _ = make_scene(10, 10, seed=3, angle=12, grid_width=480)
     known = {"example_1": list(EXAMPLE_1_LETTERS), "synthetic_10x10": ["".join(row) for row in letters]}
+    from experiments.confusion import SHEETS
+    known["example_2"] = list(SHEETS["example_2"])
     folder = ROOT / "data" / "snapshots"
     for path in sorted(folder.glob("*.json")) if folder.is_dir() else []:
         meta = json.loads(path.read_text(encoding="utf-8"))

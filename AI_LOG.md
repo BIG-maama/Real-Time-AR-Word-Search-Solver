@@ -1,23 +1,122 @@
-# AI_LOG.md - use of AI assistants (Person A)
+# AI_LOG — مشروع AR Word Search
 
-The project allows AI coding assistants only if they are documented here, and every line
-handed in must be understood by its author. Fill in the last two columns yourself after
-reading and testing each part.
+الأداة المستعان بها في كل المهام: Claude. A مسؤول عن T1 وT2 والتكامل، وB عن T3، وC عن T4 وT5. كل ما يلي اختبارات على صور المشروع أو صور اصطناعية ما لم يُذكر أنه على الكاميرا.
 
-| Task | Tool | What was asked | What was accepted | What was rejected / changed and why | How it was checked |
-|---|---|---|---|---|---|
-| A1 source.py (laptop, phone, files, mirror) | Claude | first draft | | | tests/test_source.py, test with a local MJPEG server |
-| A2 app.py (loop, keys, timings) | Claude | first draft | | | run with --no-display |
-| A3 detection on a small copy | Claude | first draft | | | tests/test_grid.py |
-| A4 preprocess.py | Claude | first draft | | | tests/test_preprocess.py |
-| A5 / A7 experiments/filters.py | Claude | first draft | | | results/filters.csv, motion_blur.csv |
-| A6 experiments/thresholds.py | Claude | first draft | | | results/thresholds.csv |
-| A9-A15 detect.py, grid.py | Claude | first draft | | | tests/test_grid.py, 160 synthetic scenes |
-| A16 statusbar.py | Claude | first draft | | | tests/test_statusbar.py, visual check |
-| A17 __main__.py | Claude | first draft | | | --help, error messages |
-| A19 scratch/warping.py | Claude | first draft | | | tests/test_scratch_a.py (vs cv2.warpPerspective) |
-| T6-A scratch/check_a.py | AI assistant | checker vs cv2.warpPerspective + JSON | | | tests/test_scratch_a.py, results/warping_check.json |
-| T1 experiments/accuracy.py, common.py, filters.py | AI assistant | fix: `reader_accuracy` was NaN in every row (the reader was imported but never called) | | | tests/test_accuracy.py; re-run `python -m experiments.filters` |
-| T6-B scratch/ncc.py | AI assistant | first draft (ZNCC/NCC/SSD, FFT and direct engines) | | | tests/test_scratch_b.py, results/ncc_check.json (vs cv2.matchTemplate) |
-| T6-B scratch/components.py | AI assistant | first draft (run-based labeling + union-find) | | | tests/test_scratch_b.py, results/components_check.json (vs cv2.connectedComponentsWithStats) |
-| T6 T6_answers.md | AI assistant | draft answers for the 5 modules | | | numbers re-measured with check_b.py / check_c.py; rewrite in own words |
+## T1 — المعالجة الأولية والمرشحات (A)
+
+### المشكلة 1: أي مرشح نعتمد؟
+
+**ما ظهر في النتائج (متوسط دقة القراءة على 14 صورة):**
+
+| المرشح | Gaussian σ=10 | Gaussian σ=25 | Salt & Pepper |
+| --- | ---: | ---: | ---: |
+| بدون | 83.0% | 77.6% | 80.4% |
+| Gaussian 3 | 83.8% | 81.0% | 77.2% |
+| Median 3 | 83.6% | 80.5% | 93.0% |
+| Bilateral 9 | 83.8% | 79.8% | 74.1% |
+
+- **ما قُبل:** Median 3 أفضل بوضوح مع Salt & Pepper.
+- **ما رُفض ولماذا:** اعتماد Bilateral 9، لأنه أبطأ بكثير (نحو 60 ms) دون تحسن يبرر ذلك.
+
+### المشكلة 2: الإضاءة غير المتجانسة
+
+**ما ظهر:** متوسط F1 للحبر: Otsu المباشر 0.799 (أسوأ حالة 0.304)، وAdaptive 0.982، وOtsu بعد تصحيح الخلفية 0.999.
+
+- **ما رُفض:** Otsu مباشرة على صورة فيها ظل.
+- **ما اعتُمد:** Background Normalization قبل العتبة.
+
+### المشكلة 3: دقة القراءة كانت فارغة (NaN)
+
+- **ما ظهر:** عمود `reader_accuracy` كان NaN لأن القارئ يُستورد ولا يُستدعى. ثم بقي فارغاً لصورة `example_2` لأن أحرفها الصحيحة لم تكن تُمرَّر للتجربة.
+- **ما اعتُمد:** استدعاء القارئ، واستعمال أحرف `example_2` المخزنة في `confusion.py`.
+
+### المشكلة 4: ضبابية الحركة
+
+دقة القراءة 93.6% عند طول 1، و67.8% عند 9، و26% عند 15. من طول 9 تُصنف الإطارات blurry. صورتان من الكاميرا (دقتهما 63% و68%) لم تُصنفا blurry رغم ضعف حدتهما، وهذا حد باقٍ.
+
+## T2 — كشف الشبكة (A)
+
+### المشكلة: حافة الورقة أكبر من الشبكة
+
+- **ما اعتُمد:** نختار المرشح الذي تشكل حروفه صفوفاً وأعمدة منتظمة، وعند عدم وجوده نرجع "لا توجد شبكة".
+- **ما رُفض ولماذا:** اختيار أكبر مساحة، لأنه يختار حافة الورقة.
+- **التحقق:** أحجام من 8×8 إلى 16×16، وصور رفض (فارغة، خشب، نص، إطار فارغ) في `tests/test_grid.py`.
+
+## T3 — قراءة الحروف والبحث (B)
+
+### المشكلة 1: حروف متشابهة
+
+- **ما اقترحته:** ميزة ثانية هي عدد الثقوب (خصم 0.06).
+- **ما ظهر:** في `example_2` ارتفعت الحروف الصحيحة من 137 إلى 143 من 144.
+- **ما اعتُمد:** إبقاء الميزة، مع أنها لا تفرق بين O وQ وD.
+
+### المشكلة 2: الحرف J وخطوط جديدة
+
+- **ما جربناه:** أربع محاولات لتحسين J، وقوالب مقصوصة من أوراق حقيقية.
+- **ما رُفض ولماذا:** كلها خفضت المتوسط على تسعة خطوط (مثلاً من 95.4% إلى 91.9%، والقوالب المقصوصة إلى 94.2%)، وهذه أرقام B وقت التجربة.
+- **النتيجة الحالية (`experiments/font_test.py`، على Windows):** 94.6% (851 من 900) مع فحص الثقوب و92.9% بدونه، وأكثر خطأ J ← I (30 مرة). تفاصيل كل خطأ في `results/font_errors.csv`.
+
+### المشكلة 3: اتجاه الورقة
+
+- **ما رُفض:** اختيار الاتجاه بالثقة وحدها، لأن N وS وZ وH وO وX تتشابه بعد 180°.
+- **ما اعتُمد:** الدوران الذي يعطي أكثر كلمات، والثقة لكسر التعادل.
+
+### المشكلة 4: خلية واحدة خاطئة تضيع الكلمة
+
+- **ما اعتُمد:** بحث متسامح بالاحتمال الثاني أو الثالث بهامش 0.08، وتُعلَّم "وُجدت مع شك"، وتبقى ROBOT غير موجودة.
+- **ما يبقى:** الهامش ونافذة التصويت (7) وحد الورقة الجديدة (35%) اختيرت يدوياً.
+
+## T4 — التتبع والثبات (C)
+
+### المشكلة 1: التتبع ينزاح إلى الحرف المجاور
+
+- **ما اعتُمد:** فحص محاذاة بـ NCC مع مرجع الشبكة، ورُفضت الأشكال الرباعية التي أغلبها عنوان أو هامش.
+
+### المشكلة 2: الحركة السريعة
+
+- **ما تغيّر:** كُبرت نافذة Lucas-Kanade ومستويات الـ Pyramid، وأُضيف توقع الحركة.
+
+### المشكلة 3: تغطية اليد
+
+- **ما تغيّر ولماذا:** خُفضت عتبات التباين لأن حبر I وL قليل، ولا تُعد الخلية المطابقة لمرجعها مغطاة.
+- **النتيجة (`occlusion.csv`):** يد بعرض 10% إلى 40% (تغطي 6% إلى 24% من الخلايا): بقاء 100% في TRACK، وF1 من 0.89 إلى 0.97.
+
+## T5 — رسم الـ AR والأداء (C وA)
+
+### المشكلة 1: انقطاع الخط بإنذار خاطئ
+
+- **ما اعتُمد:** Canvas يُسقط بـ Inverse Homography، وتُتجاهل الخلية المغطاة المنفردة.
+
+### المشكلة 2: السرعة أقل من 15 FPS
+
+- **ما ظهر (على كاميرا الهاتف):** وسيط التطبيق 12.8 FPS.
+- **ما رُفض ولماذا:** تصغير نافذة Lucas-Kanade، لأنه كان أسرع لكنه أفشل اختبارين.
+- **ما اعتُمد:** 160 نقطة تتبع بدل 250، ودمج الشريط على أسفل الصورة فقط، ودمج صحيح للـ Overlay.
+- **النتيجة:** 21.7 FPS على 2356 إطاراً (وقد يكون لإعدادات الجهاز أثر).
+
+### المشكلة 3: اختبار يفشل على جهاز دون آخر
+
+- **ما ظهر:** `test_dynamic_tracking` أعطى خطأ 3.81 Pixel والحد 3.
+- **ما اعتُمد:** ربط الحد بحجم الخلية (15%) بدل رقم ثابت. لم يُحدد سبب الفرق بين الأجهزة.
+
+## T6 — التنفيذ بـ NumPy فقط (A وB وC)
+
+| الموديول | ما قُبل | التحقق مقارنة بـ OpenCV |
+| --- | --- | --- |
+| Inverse Warping (A) | Bilinear دون حلقات على الـ Pixels | أكبر فرق مستوى رمادي واحد |
+| NCC (B) | محركان: direct وFFT | 6 حالات ضمن الحد |
+| Connected Components (B) | مقاطع أفقية وUnion-Find | 12 حالة بنفس المكونات |
+| Homography (C) | DLT وRANSAC | 7 حالات من 7 |
+| Morphology (C) | خمس عمليات | 20 حالة من 20 |
+
+- **ما رُفض ولماذا:** تفسير أولي من المساعد لفرق الـ Warp بأنه بسبب Fixed-point، لأن التجربة أظهرت أن OpenCV 5 لا يحسب بهذه الطريقة. صُحح الجواب في `docs/T6_answers.md`.
+
+## B2 — الكلمات المنعطفة
+
+- **ما في الكود:** Backtracking فوق Trie، وكل المسارات مع مفتاح n، وسهم عند النهاية.
+- **ما أضافه Claude لاحقاً:** `make_sheet.py` لأنه كان مذكوراً في README ولم يُرفع. ورقته 12×12 فيها 7 كلمات منعطفة وكلمة غائبة، وقرأها B2 صحيحة كلها.
+
+## ملفات إضافية وتقرير
+
+- `experiments/make_templates.py`: من ملفات B، وجُرّب على `example_2` فاستخرج الأحرف الـ 26.
+- مسودات التقرير وأقسام README وأجوبة T6 كتبها المساعد من ملفات المشروع، وتُراجع من أصحابها.

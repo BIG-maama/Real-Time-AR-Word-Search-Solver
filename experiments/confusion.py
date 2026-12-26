@@ -5,7 +5,9 @@
 For every sheet photo with a known ground truth (data/examples/ and data/snapshots/):
 detect the grid (A), read every cell (B), compare with the printed letters, with and
 without the hole-count check. Writes results/confusion.csv (rows = true letter, columns =
-read letter) and results/reading_accuracy.csv, and prints the most confused pairs.
+read letter), results/confusion.png (the same matrix as a picture), results/confusion_errors.csv
+(every wrong letter: image, row, column, true, read) and results/reading_accuracy.csv, and prints
+the most confused pairs.
 Do not measure on a sheet whose letters were cut into data/templates/ (that is cheating).
 """
 import csv
@@ -57,12 +59,48 @@ def compare(reading, truth):
     return best
 
 
+def save_matrix_image(matrix, path, cell=34, margin=70):
+    """Confusion matrix as a picture: rows = true letter, columns = read letter.
+
+    Colour = share of the true letter that was read as this column (dark blue = all of it, so the
+    diagonal is dark and every off-diagonal coloured cell is a mistake). The number inside a cell is
+    the count. Drawn with OpenCV only.
+    """
+    n = len(LETTERS)
+    size = margin + n * cell
+    img = np.full((size + 30, size + 10, 3), 255, np.uint8)
+    totals = matrix.sum(axis=1, keepdims=True)
+    share = np.divide(matrix, totals, out=np.zeros(matrix.shape, float), where=totals > 0)
+    font = cv2.FONT_HERSHEY_SIMPLEX
+    for i in range(n):
+        for j in range(n):
+            x, y = margin + j * cell, margin + i * cell
+            if matrix[i, j] > 0:
+                value = int(255 * (1 - share[i, j]))              # 255 = white, 0 = full colour
+                color = (255, value, value) if i == j else (value, value, 255)   # blue diagonal, red errors
+                cv2.rectangle(img, (x, y), (x + cell, y + cell), color, -1)
+                text = str(matrix[i, j])
+                (tw, th), _ = cv2.getTextSize(text, font, 0.4, 1)
+                ink = (255, 255, 255) if share[i, j] > 0.6 else (0, 0, 0)
+                cv2.putText(img, text, (x + (cell - tw) // 2, y + (cell + th) // 2), font, 0.4, ink, 1, cv2.LINE_AA)
+            cv2.rectangle(img, (x, y), (x + cell, y + cell), (210, 210, 210), 1)
+    for i, letter in enumerate(LETTERS):
+        c = margin + i * cell + cell // 2
+        cv2.putText(img, letter, (c - 6, margin - 12), font, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
+        cv2.putText(img, letter, (margin - 24, c + 6), font, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
+    cv2.putText(img, "read letter", (margin, 18), font, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
+    cv2.putText(img, "true", (4, 40), font, 0.5, (0, 0, 0), 1, cv2.LINE_AA)
+    cv2.putText(img, "red = mistakes, blue = correct; cell number = count", (margin, size + 20),
+                font, 0.45, (0, 0, 0), 1, cv2.LINE_AA)
+    cv2.imwrite(str(path), img)
+
+
 def main():
     words = load_words(str(ROOT / "words.txt"))
     images = sorted(p for folder in ("data/examples", "data/snapshots")
                     for p in (ROOT / folder).glob("*") if p.suffix.lower() in (".png", ".jpg", ".jpeg")
                     and "_overlay" not in p.name and "solution" not in p.name)
-    matrix, rows_out, mistakes = np.zeros((26, 26), int), [], Counter()
+    matrix, rows_out, mistakes, errors = np.zeros((26, 26), int), [], Counter(), []
     for path in images:
         truth = find_truth(path)
         frame = cv2.imread(str(path))
@@ -85,11 +123,13 @@ def main():
             scores[holes] = result
         else:
             hits, t, read = scores[True]
-            for true_letter, read_letter in zip(t.ravel(), read.ravel()):
+            for (r, c), true_letter in np.ndenumerate(t):
+                read_letter = read[r, c]
                 if read_letter in LETTERS:
                     matrix[LETTERS.index(true_letter), LETTERS.index(read_letter)] += 1
                 if true_letter != read_letter:
                     mistakes[(str(true_letter), str(read_letter))] += 1
+                    errors.append([path.name, r, c, str(true_letter), str(read_letter)])
             total = t.size
             rows_out.append([path.name, f"{grid.rows}x{grid.cols}", rotation, total,
                              hits, scores[False][0], f"{hits / total:.3f}"])
@@ -105,8 +145,14 @@ def main():
         w.writerow(["true\\read"] + list(LETTERS))
         for i, letter in enumerate(LETTERS):
             w.writerow([letter] + matrix[i].tolist())
+    with open(out / "confusion_errors.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["image", "row", "col", "true", "read"])
+        w.writerows(errors)
+    save_matrix_image(matrix, out / "confusion.png")
     print("most confused (true -> read):", mistakes.most_common(5) or "none")
-    print(f"saved {out / 'reading_accuracy.csv'} and {out / 'confusion.csv'}")
+    print(f"saved {out / 'reading_accuracy.csv'}, {out / 'confusion.csv'}, "
+          f"{out / 'confusion_errors.csv'} and {out / 'confusion.png'}")
 
 
 if __name__ == "__main__":

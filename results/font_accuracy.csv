@@ -1,0 +1,10 @@
+font,file,letters,correct_with_holes,accuracy,correct_without_holes,accuracy_without_holes
+Arial,arial.ttf,100,96,0.960,93,0.930
+Calibri,calibri.ttf,100,94,0.940,91,0.910
+Cambria,cambria.ttc,100,94,0.940,94,0.940
+Consolas,consola.ttf,100,94,0.940,94,0.940
+Courier New,cour.ttf,100,97,0.970,97,0.970
+Georgia,georgia.ttf,100,100,1.000,97,0.970
+Segoe UI,segoeui.ttf,100,90,0.900,87,0.870
+Times New Roman,times.ttf,100,92,0.920,89,0.890
+Verdana,verdana.ttf,100,94,0.940,94,0.940

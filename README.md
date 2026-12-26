@@ -89,9 +89,10 @@ On exit the program prints the **median FPS** and writes every frame time to `re
 | `state.py`, `tracking.py`, `occlusion.py`, `overlay.py` | state machine, tracking, AR drawing | C |
 | `scratch/` | T6 modules written with NumPy only | A, B, C |
 
-Until the files of B and C exist, `app.py` runs a stand-in that detects the grid every frame, so the
-video, the grid detection and the status bar can be tested alone. When `state.py` appears,
-the application uses it automatically.
+`app.py` uses the state machine (`state.py`) with the reader and search of B.
+
+The snapshots used for the measurements (`data/snapshots/`, pictures and `.json` ground truth) are not
+in the repository; they are handed in separately.
 
 ## How the grid is found (T2)
 
@@ -133,7 +134,7 @@ done in every frame; C calls B only when needed.
 | `StateMachine(words, backend=None).step(packet)` | Call once per frame. Returns `(state, matches, grid, covered)`. |
 | `StateMachine.reset()` | Forget the sheet and go back to SEARCH (key `r`, or a new sheet). |
 | `draw_overlay(frame, grid, matches, covered)` | Draws IN PLACE on the camera frame, returns `None`. |
-| `reset_overlay()` | Clears the overlay cache (the app calls it on reset). |
+| `reset_overlay()` | Clears the overlay cache (not called by the application at the moment). |
 | `StateMachine.full_detection_ratio` | Share of TRACK frames that needed a full detection (must be 20 % or less). |
 | `StateMachine.timings`, `.transitions` | Time per stage (for the debug panel) and the list of state changes. |
 
@@ -150,7 +151,7 @@ done in every frame; C calls B only when needed.
 
 | State | Meaning | Goes to |
 |---|---|---|
-| SEARCH | no sheet; full detection (A) | LOCK when a grid is found in consecutive frames |
+| SEARCH | no sheet; full detection (A) | LOCK as soon as a grid is found |
 | LOCK | grid found, waiting for a sharp, steady picture (a few frames) | READ |
 | READ | letters are read (B, in a background thread) and voted; rotation is found once; words are searched | TRACK when the vote is stable and the search is done |
 | TRACK | follow the sheet with the tracker, draw the overlay | LOST when tracking fails |
@@ -162,10 +163,13 @@ for a phone camera at 12 to 15 FPS and for a hand-held sheet; they are not the r
 
 Rules the state machine keeps:
 * A **blurred** frame (`packet.is_blurry`) is never used for reading; after `blur_patience` frames it works with what it has.
-* The letters are read in READ only, the rotation once, and the word search runs only when the letter matrix changes.
+* The letters are read in READ and re-checked from time to time in TRACK (in a background thread). The word search
+  runs again only when the letter matrix changes.
   (`read_only_when_steady` is `False` in the current setting: the letters are also read while the paper moves slowly,
   only blurred frames are skipped. Set it to `True` to read only when the corners are steady.)
-* Full detection only in SEARCH/LOST or when tracking fails (limit 20 % of the TRACK frames).
+* Full detection runs in SEARCH and LOST, to confirm or refine the pose in LOCK and TRACK, and when tracking or
+  alignment fails (limit: 20 % of the TRACK frames).
+* If no word is found after the retries, the grid is detected again (once).
 * Nothing is hard-coded to a grid size: rows and columns always come from the detection.
 
 #### What the state machine does in addition (dynamic version)
@@ -173,7 +177,7 @@ Rules the state machine keeps:
 * **Alignment check every frame:** the rectified grid is compared with a reference taken when the paper was locked
   (masked NCC). If the pose is off by a fraction of a cell (Lucas-Kanade can snap to the next letter of a repetitive
   grid) the grid is detected again and the pose is corrected at once, without reading the letters again. A weak
-  alignment is refined by direct image alignment (ECC). Words are drawn only while the grid is verified to sit on the letters.
+  alignment is refined by direct image alignment (ECC). In LOCK, READ and TRACK the words are hidden when the alignment score is low or tracking has failed for more than 3 frames; during a short failure or LOST a predicted (unverified) pose is drawn for a few frames.
 * **Relocalization keeps the orientation:** after a fast move or a short loss the 4 corner labellings are tried against
   the reference, so the found words stay valid.
 * **Coasting:** while tracking fails, the tracker predicts the pose from the corner velocity and the overlay follows
@@ -197,7 +201,7 @@ Rules the state machine keeps:
 `OcclusionDetector.update(grid, is_blurry)` compares every cell with its reference saved at reading
 time (contrast and normalised correlation). A cell with no letter contrast, or that no longer matches its
 reference for a few frames, is covered. Thin letters (I, L) have little ink, so a cell that still matches its
-reference is never called covered. The detector freezes while the paper moves fast. It also reports
+reference is never called covered. The detector freezes on blurred frames and while the paper moves (corners shift by more than 5 % of a cell per frame). It also reports
 `content_changed` (cells whose letters look different, which a hand does not cause) so that a swapped sheet is noticed.
 
 ### How the overlay works (`overlay.py`)
@@ -274,7 +278,7 @@ and the state machine goes back from READ to SEARCH instead of reaching TRACK.
 |---|---|
 | `tracking_stats.csv` | share of frames with a full detection, per phase of the test video (C3) |
 | `reprojection.csv` | reprojection error of the overlay at the corners and cell centres (C11) |
-| `occlusion.csv` | hand covering 10 to 40 % of the grid: is tracking kept, quality of `covered` (C6) |
+| `occlusion.csv` | synthetic hand on a 10x10 grid: is tracking kept, quality of `covered` (C6) |
 | `lighting.csv` | gain and uneven light x illumination method: detection and reading (C7) |
 | `limits_cell.csv`, `limits_tilt_x.csv`, `limits_tilt_y.csv` | smallest cell and largest tilt (C5) |
 | `limits_speed.csv` | fastest movement: share of frames in TRACK and share with the grid really on the paper (C5) |
@@ -288,19 +292,22 @@ Results of the simulation:
 
 * Full detections in TRACK: about 1.7 % of the TRACK frames (limit 20 %).
 * Mean tracking error 0.17 px (max 0.83 px); mean reprojection error 0.17 px at the corners and 0.10 px at the cell centres.
-* The state machine alone (without the reader) needs about 25 ms per frame in TRACK (about 39 FPS); the full application
-  must still reach 15 FPS at 1280x720, see `results/fps.csv`.
-* Hand over the grid: tracking was kept in 90 to 100 % of the frames (10 % hand: 90 %, 15 %: 93 %, 25 to 40 %: 100 %),
-  and the F1 score of `covered` was between 0.89 and 0.97.
+* The state machine alone (without the reader) needs about 15 ms per frame in TRACK (about 66 FPS); this is not the
+  speed of the full application, see `results/fps.csv`.
+* Hand over a 10x10 grid: TRACK was reached before the hand appeared in every run, tracking was kept in 100 % of the
+  30 frames with the hand, no full detection was needed, and the F1 score of `covered` was between 0.89 and 0.97.
+  The `hand_fraction_%` values (10 to 40) are the width of the hand relative to the grid; the cells actually covered
+  are 6 to 24 %.
 * Smallest cell that is still read correctly (100 % pass): 20 px. Largest tilt: 60 degrees around the horizontal
   axis and 65 degrees around the vertical axis.
 * **Fastest movement** (the sheet slides sideways, with motion blur of speed/2 px): the grid sits on the paper in
-  100 % of the frames up to 10 px per frame, in 60 % at 20 px, 27 % at 45 px, 10 % at 60 px and 0 % at 90 px. The
-  limit is therefore **between 10 and 20 px per frame** (about 300 to 600 px per second at 30 FPS).
+  100 % of the frames up to 10 px per frame, 93 % at 20 px, 60 % at 30 px, 27 % at 45 px, 47 % at 60 px and 0 % at
+  90 px. In this run the limit is about **20 px per frame**; repeated runs on another computer gave only 60 % at 20 px,
+  so the safe limit is between 10 and 20 px per frame (about 300 to 600 px per second at 30 FPS).
   Important: the state stays `TRACK` (100 % of the frames at every speed) even when the grid is already off the paper,
   so the state alone does not prove that the pose is right. "On the paper" here means the corners of the returned grid are
   closer than a quarter of a cell to the true corners.
-* In the tracking video of `limits_summary.json` the machine is in TRACK in 80 % of the frames (the rest is the warm-up).
+* In the tracking video of `limits_summary.json` the machine is in TRACK in 77 % of the frames (the rest is the warm-up).
   In `tracking_stats.csv` the share of TRACK frames over the whole video is lower, because the first still phase is
   spent mostly in LOCK and READ; the full-detection share is therefore computed only over the TRACK frames.
 
@@ -309,7 +316,54 @@ Results of the simulation:
 * A sheet that moves faster than about 10 to 20 px per frame (with motion blur) is no longer followed accurately: the
   state can stay `TRACK` while the lines are off the letters, until the alignment check corrects the pose.
   A very fast sheet is lost and the system detects the grid again.
-* A hand covering a large part of the grid (above about 45 %) stops reading; tracking continues while enough
-  points stay visible.
+* A hand covering more than about 45 % of the grid delays the first reading (for the first 15 frames of READ), then
+  the letters are read anyway. In TRACK the letters are not re-checked while more than 20 % of the cells are covered,
+  unless the letters look changed. Tracking continues while enough points stay visible.
 * Strong tilt makes the cells small and the reading worse (see `limits_tilt_*.csv`).
 * If two sheets with the same letters are swapped quickly, they are treated as the same sheet.
+
+## Person B: letter reading, word search, voting
+
+Person B takes the rectified grid from Person A (one 64x64 cell per letter) and returns, for every word,
+whether it was found, which cells it covers and in which direction.
+
+### Files
+
+| File | What it does |
+|---|---|
+| `ar_wordsearch/templates.py` | Letter templates A-Z: 4 OpenCV Hershey fonts (SIMPLEX, DUPLEX, COMPLEX, TRIPLEX) x 2 thicknesses, cropped and scaled to 32x32 with the aspect ratio kept. Optional real letter crops from `data/templates/*.png`. |
+| `ar_wordsearch/reader.py` | Cell cleaning (margin crop, empty-cell test, Otsu, connected components), template matching (zero-mean normalised correlation, same value as `TM_CCOEFF_NORMED`, shifts up to +-2 px, whole grid in one matrix product), top-3 candidates per cell, hole-count feature, orientation by trying the 4 rotations. |
+| `ar_wordsearch/search.py` | `load_words`, 8-direction search, repeated words, crossing words, palindromes, tolerant search (1-2 substitutions from the 2nd/3rd candidates, margin 0.08) marked "found with doubt". A missing word stays missing (ROBOT). |
+| `ar_wordsearch/voting.py` | `Voter`: sums the scores of the last 7 readings per cell, ignores cells covered by the hand, stable after 4 frames. `is_new_sheet` (more than 35 % of letters differ). `changed` flag so the search only re-runs when the letter matrix changes. |
+| `experiments/confusion.py` | Reading accuracy (B12) and confusion matrix (B4), with and without the hole check. |
+| `experiments/font_test.py` | Accuracy on 10x10 random-letter sheets drawn in 9 different fonts (needs `pip install pillow`). |
+| `experiments/make_templates.py` | Cuts real letters out of a printed sheet into `data/templates/`. |
+| `experiments/bench_reader.py` | Reader speed benchmark, writes `results/bench_<name>.json`. |
+| `scratch/ncc.py` | T6: NCC / ZNCC / SSD template matching in NumPy only (direct and FFT engines). |
+| `scratch/components.py` | T6: Connected Components Labeling in NumPy only (horizontal runs + union-find). |
+| `scratch/check_b.py` | Compares both T6 modules with OpenCV, writes `results/ncc_check.json` and `results/components_check.json`. |
+| `tests/test_reader.py`, `test_search.py`, `test_voting.py`, `test_accuracy.py`, `test_words.py`, `test_scratch_b.py` | Unit tests for the files above. |
+
+### How to run
+
+```
+python -m pytest tests/test_reader.py tests/test_search.py tests/test_voting.py tests/test_scratch_b.py -q
+python -m scratch.check_b                 # T6-B vs OpenCV
+python -m experiments.confusion           # results/confusion.csv, results/reading_accuracy.csv
+pip install pillow
+python -m experiments.font_test           # accuracy on 9 fonts
+```
+
+### Results (details in the report)
+
+* Example sheets: 99/100 letters (example_1, also rotated 180 degrees) and 143/144 (example_2); 8 of 9 words found, ROBOT is correctly not found.
+* The hole check raises example_2 from 137 to 143 correct letters.
+* 9 different fonts: 94.6 % (851 of 900 letters, 92.9 % without the hole check, `results/font_accuracy.csv`). Weakest: J (read as I), Q (read as O).
+* Reading a 10x10 grid takes about 29 ms, 12x12 about 42 ms; finding the rotation (4 readings) about 120-170 ms, once.
+
+### Known limits
+
+* Templates come from Hershey fonts only; heavy serif or italic fonts are weaker (lowest in the 9-font test: Segoe UI 90 %).
+* J is the weakest letter; a word containing J can be lost.
+* `HOLE_PENALTY` (0.06), the tolerant-search margin (0.08) and the voting window (7) were chosen by hand, not searched systematically.
+* Reading needs cells larger than about 20 px and a good warp from Person A.
